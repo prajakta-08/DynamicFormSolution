@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynamicform.local/schemas/form-config.json",
+  "title": "DynamicFormConfiguration",
+  "description": "JSON schema for database-driven form field configuration returned by GET /api/form-config",
+  "type": "object",
+  "required": ["formId", "formName", "displayTitle", "version", "fields"],
+  "properties": {
+    "formId": { "type": "integer" },
+    "formName": { "type": "string", "maxLength": 100 },
+    "displayTitle": { "type": "string" },
+    "version": { "type": "integer", "minimum": 1 },
+    "fields": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/field" }
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "required": ["fieldKey", "label", "inputType", "isRequired", "displayOrder", "columnSpan"],
+      "properties": {
+        "fieldKey": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9]*$" },
+        "label": { "type": "string" },
+        "inputType": {
+          "type": "string",
+          "enum": ["text", "textarea", "dropdown", "checkbox", "number", "email", "date", "radio", "file"]
+        },
+        "isRequired": { "type": "boolean" },
+        "defaultValue": { "type": ["string", "null"] },
+        "placeholder": { "type": ["string", "null"] },
+        "displayOrder": { "type": "integer" },
+        "columnSpan": { "type": "integer", "minimum": 1, "maximum": 2 },
+        "sectionTitle": { "type": ["string", "null"] },
+        "validation": {
+          "type": ["object", "null"],
+          "properties": {
+            "required": { "type": "boolean" },
+            "maxLength": { "type": "integer" },
+            "minLength": { "type": "integer" },
+            "numeric": { "type": "boolean" },
+            "regex": { "type": "string" },
+            "regexMessage": { "type": "string" },
+            "min": { "type": "number" },
+            "max": { "type": "number" }
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "properties": {
+              "value": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

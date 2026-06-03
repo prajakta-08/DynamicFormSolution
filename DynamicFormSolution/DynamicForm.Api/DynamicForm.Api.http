@@ -1,0 +1,34 @@
+@host = http://localhost:5000
+@token = {{login.response.body.token}}
+
+### Login
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "Demo@123"
+}
+
+### Get form configuration
+GET {{host}}/api/form-config?formName=claim-details
+Authorization: Bearer {{token}}
+
+### Submit form
+POST {{host}}/api/form-submit
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "formId": 1,
+  "values": {
+    "imageNo": "IMG-2024-0042",
+    "taxId": "TX-12345",
+    "providerType": "Non PAR",
+    "state": "Karnataka",
+    "remarks": "Test submission",
+    "outcome": "Complete",
+    "assignedTo": ""
+  }
+}
